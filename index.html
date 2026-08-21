@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <!-- ── Header / Balance ── -->
+    <div class="card header-card">
+      <h1 class="app-title">Expense &amp; Budget Visualizer</h1>
+      <div class="balance-section">
+        <span class="balance-label">TOTAL BALANCE</span>
+        <span class="balance-amount" id="totalBalance">$0.00</span>
+      </div>
+    </div>
+
+    <!-- ── Add Transaction Form ── -->
+    <div class="card form-card">
+      <h2 class="section-title">Add Transaction</h2>
+      <form id="transactionForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="itemName">Item Name</label>
+            <input type="text" id="itemName" placeholder="e.g. Coffee" required />
+          </div>
+          <div class="form-group">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" placeholder="e.g. 10.99" step="0.01" min="0.01" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Tax">Tax</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Health">Health</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="txDate">Date</label>
+            <input type="date" id="txDate" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-add">Add Transaction</button>
+      </form>
+
+      <!-- ── Custom Category Manager ── -->
+      <details class="custom-cat-details">
+        <summary class="custom-cat-summary">+ Manage Custom Categories</summary>
+        <div class="custom-cat-body">
+          <div class="custom-cat-inputs">
+            <input type="text" id="newCatName" placeholder="Category name" maxlength="30" />
+            <input type="color" id="newCatColor" value="#607d8b" title="Pick a colour" />
+            <button id="addCatBtn" class="btn-secondary">Add</button>
+          </div>
+          <ul id="customCatList" class="custom-cat-list"></ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- ── Monthly Summary ── -->
+    <div class="card summary-card">
+      <div class="summary-header">
+        <h2 class="section-title" style="margin-bottom:0">Monthly Summary</h2>
+        <div class="month-nav">
+          <button id="prevMonth" class="btn-nav" aria-label="Previous month">&#8249;</button>
+          <span id="monthLabel" class="month-label"></span>
+          <button id="nextMonth" class="btn-nav" aria-label="Next month">&#8250;</button>
+        </div>
+      </div>
+      <div class="summary-stats" id="summaryStats">
+        <div class="stat-box">
+          <span class="stat-label">Transactions</span>
+          <span class="stat-value" id="summaryCount">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Total Spent</span>
+          <span class="stat-value" id="summaryTotal">$0.00</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Avg per Transaction</span>
+          <span class="stat-value" id="summaryAvg">$0.00</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Top Category</span>
+          <span class="stat-value" id="summaryTopCat">—</span>
+        </div>
+      </div>
+      <table class="summary-table" id="summaryTable">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Transactions</th>
+            <th>Total</th>
+            <th>Share</th>
+          </tr>
+        </thead>
+        <tbody id="summaryTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- ── Transactions + Chart ── -->
+    <div class="bottom-row">
+      <div class="card transactions-card">
+        <div class="transactions-header">
+          <h2 class="section-title" style="margin-bottom:0">Transactions</h2>
+          <div class="sort-bar">
+            <label for="sortBy" class="sort-label">Sort by</label>
+            <select id="sortBy" class="sort-select">
+              <option value="date-desc">Date (newest)</option>
+              <option value="date-asc">Date (oldest)</option>
+              <option value="amount-desc">Amount (high→low)</option>
+              <option value="amount-asc">Amount (low→high)</option>
+              <option value="category-asc">Category (A→Z)</option>
+              <option value="category-desc">Category (Z→A)</option>
+            </select>
+          </div>
+        </div>
+        <ul id="transactionList" class="transaction-list"></ul>
+        <p id="emptyMsg" class="empty-msg">No transactions yet.</p>
+      </div>
+
+      <div class="card chart-card">
+        <h2 class="section-title">Spending by Category</h2>
+        <canvas id="pieChart" width="260" height="260"></canvas>
+        <div id="chartLegend" class="chart-legend"></div>
+      </div>
+    </div>
+
+  </div><!-- /.app-wrapper -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.app-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Cards ── */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  padding: 24px 28px;
+}
+
+/* ── Header / Balance ── */
+.header-card {
+  text-align: center;
+}
+
+.app-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 20px;
+}
+
+.balance-section {
+  background: #f8f9fb;
+  border-radius: 8px;
+  padding: 18px 24px;
+  display: inline-block;
+  min-width: 240px;
+}
+
+.balance-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.balance-amount {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #2196f3;
+}
+
+/* ── Section titles ── */
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 16px;
+}
+
+/* ── Form ── */
+.form-card {
+  /* inherits .card */
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #333;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2196f3;
+}
+
+.btn-add {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  margin-top: 6px;
+  background: #2196f3;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-add:hover {
+  background: #1976d2;
+}
+
+/* ── Bottom row: transactions + chart ── */
+.bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .bottom-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Transaction list ── */
+.transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.transaction-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.transaction-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-amount {
+  font-size: 0.88rem;
+  color: #2196f3;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.transaction-category {
+  display: inline-block;
+  font-size: 0.7rem;
+  background: #e8f5e9;
+  color: #388e3c;
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+.btn-delete {
+  padding: 5px 14px;
+  background: #e53935;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.btn-delete:hover {
+  background: #b71c1c;
+}
+
+.empty-msg {
+  font-size: 0.85rem;
+  color: #aaa;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* ── Chart ── */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#pieChart {
+  margin: 8px 0 16px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: #444;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
